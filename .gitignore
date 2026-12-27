@@ -1,0 +1,12 @@
+build/
+*.apk
+*.idsig
+*.keystore
+*.jks
+__pycache__/
+*.pyc
+*.bin
+*.tar
+*.img
+.DS_Store
+Thumbs.db

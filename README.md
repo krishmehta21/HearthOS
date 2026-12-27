@@ -1,0 +1,93 @@
+# HearthOS & Hearth Dock
+
+**HearthOS** is a fast, distraction-free personal command dock and minimalist launcher experience for **LineageOS phones and tablets**. Built with zero external Android dependencies and a pure zero-Gradle PowerShell build pipeline, **Hearth Dock** turns an old Android phone or tablet into a responsive obsidian-and-amber media player, StandBy desk/car display, and lightweight app hub.
+
+> **Branding:** All user-visible UI and assets use **`HearthOS`** or **`Hearth Dock`** (no slashes).
+
+---
+
+## Visual Previews (Boot Logo & Boot Animation)
+
+| Boot Splash Logo | Boot Animation |
+| :---: | :---: |
+| ![HearthOS Boot Logo](boot-assets/preview_boot_logo.png) | ![HearthOS Boot Animation](boot-assets/preview_boot_anim.png) |
+
+---
+
+## Key Features
+
+- **Phone + Tablet Adaptive UI**: Automatically scales padding, typography, tile grids, notch/cutout insets, and bottom pill scrolling for narrow portrait phones, short landscape phones, and full tablets.
+- **Horizontal App Carousel & Presets**: Smooth 2-row all-apps carousel plus multiple landscape and portrait home presets.
+- **Spotify Live Media Bridge & Cover Swipe**:
+  - Live track metadata, album art, extracted dominant colors, frosted backdrop, peekaboo vinyl, and synced LRCLIB lyrics (`Now Playing`).
+  - Full-card horizontal swipe left/right to skip next/previous track with fluid transition animations, plus a top-right snooze toggle (`⏸`/`▶`).
+- **StandBy Hub (4 Swipeable Pages + Vertical Gestures)**:
+  1. **5 Custom Clock Faces**: *Editorial*, *Flip*, *Mono*, *Analog*, and *Solar* (swipe up/down or tap pill to cycle).
+  2. **Duo Side-by-Side Widgets**: Independent left & right vertical widget stacks (mini clocks, battery/temp, date, live RAM meter, focus timer, device status).
+  3. **Local Photo Frame**: Reads `/sdcard/Pictures/HearthFrame`, downsamples cleanly (`RGB_565`), skips near-duplicates (`dHash`), and applies a cinematic vignette.
+  4. **Live PC Stats**: Receives real-time CPU, CPU temp, RAM, GPU, and GPU temp over LAN UDP port `47800` with zero allocations inside `onDraw`.
+  - **Night Red-Tint**: Sleep-safe red dim mode across both StandBy and Home dock.
+- **Wi-Fi File Drop with QR Auto-PIN & WebP Transcoding**:
+  - Built-in LAN HTTP upload server on port `8080` with a per-session 4-digit PIN, scannable QR code (`MiniQr`), mDNS (`HearthDrop`), and multi-photo upload.
+  - Automatically downscales & transcodes incoming photos to compact `.webp` (`max 1280px`) in `/sdcard/Pictures/HearthFrame` and saves other files to `/sdcard/Download/HearthDrop`.
+- **Root-Optional RAM Cleaner & Floating Quick Dock**:
+  - Tap the RAM chip to clear background processes (uses `ActivityManager.killBackgroundProcesses`, plus `am force-stop` via Magisk if rooted).
+  - Global floating bottom dock overlay (`HomeDotService`) that adapts to installed apps (such as Spotify, Google Maps, Kindle, Lamp, Ideas).
+
+---
+
+## Quick Start Guides
+
+- **[LineageOS Install Guide](docs/LINEAGEOS_INSTALL_GUIDE.md)** — Flash LineageOS on an old Android phone or tablet and set up a fast, minimalist Spotify + Google Maps device without bloated GApps.
+- **[Build & Deploy Guide](docs/BUILD_AND_DEPLOY.md)** — Set up JDK 17 + Android SDK, run `HearthDock/build.ps1`, grant required ADB permissions, and configure Windows `PCStats`.
+- **[Antigravity AI Guide](docs/ANTIGRAVITY_AI_GUIDE.md)** — Copy-pasteable prompts to customize HearthOS for your exact phone model using Antigravity.
+- **[AGENTS.md](AGENTS.md)** — Architectural map, IPC contracts, and safety rules for AI coding assistants.
+
+---
+
+## Repository Layout
+
+```text
+HearthOS/
+├── AGENTS.md                        # AI assistant architecture & safety rules
+├── README.md                        # Project overview & quick links
+├── .gitignore                       # Ignores build artifacts, keystores, and firmware blobs
+├── HearthDock/                      # Main Android launcher & StandBy app (zero-Gradle)
+│   ├── AndroidManifest.xml
+│   ├── build.ps1                    # Portable aapt2 + javac + d8 + zipalign + apksigner script
+│   ├── res/
+│   └── src/com/cyberos/dock/
+├── PCStats/                         # Optional Windows PC hardware telemetry broadcaster
+│   ├── pc_stats.py
+│   ├── requirements.txt
+│   ├── install.ps1
+│   └── uninstall.ps1
+├── IdeaTracker/                     # Lightweight companion scratchpad app
+│   ├── AndroidManifest.xml
+│   ├── build.ps1
+│   ├── res/
+│   └── src/com/cyberos/ideas/
+├── boot-assets/                     # Obsidian + amber boot logo & bootanimation generator
+│   ├── build_boot_assets.py
+│   ├── preview_boot_logo.png
+│   └── preview_boot_anim.png
+└── docs/
+    ├── LINEAGEOS_INSTALL_GUIDE.md
+    ├── BUILD_AND_DEPLOY.md
+    └── ANTIGRAVITY_AI_GUIDE.md
+```
+
+---
+
+## Critical Safety Notice
+
+> [!CAUTION]
+> **NEVER disable `com.android.sdksandbox`** on Android 13+ / LineageOS 20+ devices! Doing so causes a fatal `system_server` bootloop (`There should exactly one sdk sandbox package; found 0`).
+>
+> **Never commit `*.keystore`, `*.jks`, or personal device backups** to git. `build.ps1` generates a local debug keystore if one is missing; keep your signing keys private.
+
+---
+
+## Credits & License
+
+Created as a personal minimalist command dock for LineageOS devices. Released under the MIT License — feel free to fork, customize, and adapt for your own phones and tablets.
