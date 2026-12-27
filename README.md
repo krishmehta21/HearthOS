@@ -6,7 +6,21 @@
 
 ---
 
-## Visual Previews (Boot Logo & Boot Animation)
+## Screenshots
+
+### Home & Dock
+
+| Landscape Home Dock | Portrait Home Dock | Portrait + Bedside Lamp |
+| :---: | :---: | :---: |
+| ![Hearth Dock Landscape Home](screenshots/home-landscape.png) | ![Hearth Dock Portrait Home](screenshots/home-portrait.png) | ![Hearth Dock Portrait with Bedside Lamp](screenshots/home-lamp-portrait.png) |
+
+### Now Playing & Settings
+
+| Full-Screen Now Playing | Workbench Personalization |
+| :---: | :---: |
+| ![Hearth Dock Now Playing](screenshots/now-playing.png) | ![Hearth Dock Workbench Settings](screenshots/workbench.png) |
+
+### Boot Branding
 
 | Boot Splash Logo | Boot Animation |
 | :---: | :---: |
