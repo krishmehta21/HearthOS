@@ -8,17 +8,37 @@
 
 ## Screenshots
 
-### Home & Dock
+### Home Layouts — Landscape & Portrait
 
-| Landscape Home Dock | Portrait Home Dock | Portrait + Bedside Lamp |
+| Landscape Home (`Classic v7`) | Landscape (`Apps First`) | Portrait (`Music Stand`) |
 | :---: | :---: | :---: |
-| ![Hearth Dock Landscape Home](screenshots/home-landscape.png) | ![Hearth Dock Portrait Home](screenshots/home-portrait.png) | ![Hearth Dock Portrait with Bedside Lamp](screenshots/home-lamp-portrait.png) |
+| ![Hearth Dock Landscape Home](screenshots/home-landscape.png) | ![Hearth Dock Landscape Apps First](screenshots/home-land-apps-first.png) | ![Hearth Dock Portrait Music Stand](screenshots/home-portrait.png) |
 
-### Now Playing & Settings
+### Apps, Now Playing & Workbench
 
-| Full-Screen Now Playing | Workbench Personalization |
+| App Drawer | Full-Screen Now Playing | Launcher Workbench |
+| :---: | :---: | :---: |
+| ![Hearth Dock App Drawer](screenshots/app-drawer.png) | ![Hearth Dock Now Playing](screenshots/now-playing.png) | ![Hearth Dock Workbench](screenshots/workbench.png) |
+
+### StandBy Hub Clock Faces
+
+| Editorial | Retro Flip | Minimal Mono |
+| :---: | :---: | :---: |
+| ![StandBy Editorial Clock](screenshots/standby-editorial.png) | ![StandBy Flip Clock](screenshots/standby-flip.png) | ![StandBy Mono Clock](screenshots/standby-mono.png) |
+
+| Watchmaker Analog | Solar Glow |
 | :---: | :---: |
-| ![Hearth Dock Now Playing](screenshots/now-playing.png) | ![Hearth Dock Workbench Settings](screenshots/workbench.png) |
+| ![StandBy Analog Clock](screenshots/standby-analog.png) | ![StandBy Solar Clock](screenshots/standby-solar.png) |
+
+### StandBy Duo, PC Stats & Settings
+
+| Duo Widgets (Landscape) | Duo Widgets (Portrait) |
+| :---: | :---: |
+| ![StandBy Duo Landscape](screenshots/standby-duo-land.png) | ![StandBy Duo Portrait](screenshots/standby-duo-port.png) |
+
+| Live PC Telemetry | In-StandBy Settings Overlay |
+| :---: | :---: |
+| ![StandBy PC Stats](screenshots/standby-pc-stats.png) | ![StandBy Settings Overlay](screenshots/standby-settings.png) |
 
 ### Boot Branding
 
